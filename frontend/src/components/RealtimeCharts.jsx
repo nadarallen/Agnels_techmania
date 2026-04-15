@@ -27,7 +27,7 @@ export default function RealtimeCharts({ history }) {
       <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
         <h3 className="text-gray-900 font-semibold mb-5 tracking-wide text-sm">Temperature & Vibration</h3>
         <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+          <ResponsiveContainer width="100%" height={256} minWidth={0}>
             <LineChart data={history} margin={{ top: 5, right: 0, left: -25, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
               <XAxis dataKey="time" stroke="#9ca3af" fontSize={10} tick={{fill: '#9ca3af'}} tickMargin={10} minTickGap={30} axisLine={false} tickLine={false} />
@@ -49,7 +49,7 @@ export default function RealtimeCharts({ history }) {
       <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
         <h3 className="text-gray-900 font-semibold mb-5 tracking-wide text-sm">Current & RPM Impact</h3>
         <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+          <ResponsiveContainer width="100%" height={256} minWidth={0}>
             <LineChart data={history} margin={{ top: 5, right: 0, left: -25, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
               <XAxis dataKey="time" stroke="#9ca3af" fontSize={10} tick={{fill: '#9ca3af'}} tickMargin={10} minTickGap={30} axisLine={false} tickLine={false} />

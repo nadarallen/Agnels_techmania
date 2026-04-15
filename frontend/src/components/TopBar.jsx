@@ -1,11 +1,22 @@
 import { Activity, Zap, Cpu, Server, Clock } from 'lucide-react'
 
-export default function TopBar({ insights, connectionStatus, navigate, currentPath }) {
+import { useEffect, useState } from 'react'
+
+export default function TopBar({ insights, connectionStatus, lastReceivedTime }) {
+  const [secondsAgo, setSecondsAgo] = useState(0)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSecondsAgo(Math.floor((Date.now() - lastReceivedTime) / 1000))
+    }, 1000)
+    return () => clearInterval(interval)
+  }, [lastReceivedTime])
+
   const getStatusColor = (status) => {
     switch(status) {
-      case 'Normal': return 'text-gray-500 bg-white border-gray-200 shadow-sm'
-      case 'Warning': return 'text-gray-900 bg-gray-100 border-gray-300 shadow-sm'
-      case 'Critical': return 'text-black bg-gray-200 border-gray-400 shadow-sm'
+      case 'Normal': return 'text-green-700 bg-green-50 border-green-200 shadow-sm'
+      case 'Warning': return 'text-yellow-700 bg-yellow-50 border-yellow-200 shadow-sm'
+      case 'Critical': return 'text-red-700 bg-red-50 border-red-200 shadow-sm'
       default: return 'text-gray-400 bg-white border-gray-100'
     }
   }
@@ -39,27 +50,17 @@ export default function TopBar({ insights, connectionStatus, navigate, currentPa
           </div>
 
           <div className="px-4 py-1.5 rounded-full border border-gray-200 bg-white shadow-sm flex items-center gap-2">
-            <Server className="w-3.5 h-3.5 text-gray-500" strokeWidth={1.5} />
-            <span className="text-sm font-medium text-gray-500">Mode: </span>
-            <span className="text-sm font-semibold text-gray-900 capitalize">{insights.system_mode}</span>
+            <Server className="w-3.5 h-3.5 text-blue-500" strokeWidth={2} />
+            <span className="text-sm font-semibold text-gray-900">Data Source: Firebase (Live)</span>
           </div>
           
           <div className="px-4 py-1.5 rounded-full border border-gray-200 bg-white shadow-sm flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-gray-500" strokeWidth={1.5} />
-            <span className="text-sm font-medium text-gray-500">Latency: </span>
+            <span className="text-sm font-medium text-gray-500">Last Updated: </span>
             <span className="text-sm font-semibold text-gray-900">
-              {insights.latency_ms}ms
+              {secondsAgo < 0 ? 0 : secondsAgo} sec ago
             </span>
           </div>
-
-          {currentPath !== '/scenarios' && navigate && (
-            <button 
-              onClick={() => navigate('/scenarios')}
-              className="px-4 py-1.5 rounded-full bg-gray-900 text-white shadow-sm flex items-center gap-2 font-semibold text-sm hover:bg-black transition-colors ml-2"
-            >
-              Test Scenarios
-            </button>
-          )}
           
         </div>
       </div>

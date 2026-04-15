@@ -2,7 +2,7 @@ import time
 import requests
 import random
 
-URL = "http://localhost:8000/sensor-data"
+URL = "https://electrobytes-c81a9-default-rtdb.firebaseio.com/motorData.json"
 
 scenarios = [
     {"name": "Normal", "duration": 15},
@@ -82,10 +82,18 @@ def simulate():
             
             try:
                 start_req = time.time()
-                response = requests.post(URL, json=data)
-                r_json = response.json()
+                # Post flat fields directly — backend poller reads top-level keys
+                payload = {
+                    "temperature": round(data["temperature"], 2),
+                    "vibration": round(data["vibration"], 3),
+                    "current": round(data["current"], 2),
+                    "voltage": round(data["voltage"], 2),
+                    "rpm": round(data.get("rpm", 1500.0), 1),
+                    "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                }
+                response = requests.put(URL, json=payload)
                 req_latency = (time.time() - start_req) * 1000
-                print(f"[{scenario['name']} step {step:02d}] Status: {r_json['status']} | Fault: {r_json['predicted_fault']} ({int(r_json['confidence'])}%) | Health: {r_json['health_score']} | HTTP Latency: {req_latency:.1f}ms")
+                print(f"[{scenario['name']} step {step:02d}] Sent to Firebase | HTTP {response.status_code} | Latency: {req_latency:.1f}ms")
             except requests.exceptions.ConnectionError:
                 print(f"Waiting for backend to start...")
             except Exception as e:

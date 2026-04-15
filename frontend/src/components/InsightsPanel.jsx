@@ -2,17 +2,17 @@ import { ShieldCheck, ShieldAlert, Zap, AlertTriangle, Crosshair } from 'lucide-
 
 export default function InsightsPanel({ insights }) {
   
-  const hColor = insights.health_score > 80 ? 'text-gray-400' : insights.health_score > 50 ? 'text-gray-700' : 'text-black'
-  const strokeColor = insights.health_score > 80 ? '#9ca3af' : insights.health_score > 50 ? '#374151' : '#000000'
+  const hColor = insights.health_score > 80 ? 'text-green-600' : insights.health_score >= 50 ? 'text-yellow-500' : 'text-red-600'
+  const strokeColor = insights.health_score > 80 ? '#16a34a' : insights.health_score >= 50 ? '#eab308' : '#dc2626'
 
   return (
     <div className="space-y-6">
       
-      {/* Simulation Info */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-        <h3 className="text-gray-400 text-xs font-semibold mb-2 uppercase tracking-wide">Simulation Tag</h3>
-        <p className="text-lg font-bold text-gray-900 bg-gray-50 rounded-lg p-2 border border-gray-200 inline-block px-4">
-          {insights.simulated_condition}
+      {/* Data Label Info */}
+      <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 shadow-sm flex items-center justify-between">
+        <h3 className="text-blue-800 text-sm font-semibold uppercase tracking-wide">Signal Status</h3>
+        <p className="text-sm font-bold text-blue-900 bg-white rounded-lg p-2 border border-blue-200">
+          Actively Polling Live Source
         </p>
       </div>
 
